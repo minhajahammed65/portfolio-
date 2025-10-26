@@ -1,0 +1,285 @@
+<!-- Updated Enhanced Portfolio -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minhaj Ahammed Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/4.1.13/lib.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        accent: '#6366f1',
+                        background: '#f9fafb',
+                        soft: '#eef2ff'
+                    },
+                    animation: {
+                        fadeIn: "fadeIn 1s ease-in-out",
+                        slideUp: "slideUp 0.6s ease-out",
+                        pulseSlow: "pulse 3s infinite"
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            from: { opacity: 0 },
+                            to: { opacity: 1 }
+                        },
+                        slideUp: {
+                            from: { transform: "translateY(20px)", opacity: 0 },
+                            to: { transform: "translateY(0)", opacity: 1 }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-gray-800">
+
+    <!-- Navbar -->
+    <header class="bg-white shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-primary">Minhaj Ahammed</h1>
+            <nav class="space-x-6 text-sm font-medium hidden md:block">
+                <a href="#about" class="hover:text-accent transition">About</a>
+                <a href="#skills" class="hover:text-accent transition">Skills</a>
+                <a href="#project" class="hover:text-accent transition">Projects</a>
+                <a href="#experience" class="hover:text-accent transition">Experience</a>
+                <a href="#contact" class="hover:text-accent transition">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="relative py-25 bg-gradient-to-r from-primary to-accent text-white overflow-hidden">
+
+        <!-- Hero Section -->
+        <section class="relative py-14 bg-gradient-to-r from-primary to-accent text-white text-center overflow-hidden">
+            <!-- Decorative SVG wave at bottom -->
+            <div class="absolute -bottom-16 left-0 w-full pointer-events-none">
+                <svg viewBox="0 0 1440 320" class="w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                    focusable="false">
+                    <path fill="#f9fafb" fill-opacity="1"
+                        d="M0,64L80,69.3C160,75,320,85,480,101.3C640,117,800,139,960,149.3C1120,160,1280,160,1360,160L1440,160V320H0Z">
+                    </path>
+                </svg>
+            </div>
+            <div class="max-w-4xl mx-auto px-4 z-10 relative animate-fadeIn py-12">
+                <!-- Image Container with Animation Background -->
+                <div class="relative inline-block mb-6">
+                    <!-- Blurred animated background circle -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/20 to-white/5 rounded-full blur-2xl animate-pulse z-0">
+                    </div>
+
+                    <!-- Main Profile Image -->
+                    <img src="{{ allinfo.image.url }}" alt="{{ allinfo.hlw_text }}"
+                        class="relative z-10 rounded-full shadow-2xl border-4 border-white w-60 h-60 sm:w-72 sm:h-72 object-cover animate-[float_6s_ease-in-out_infinite]">
+                </div>
+
+                <!-- Headings -->
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-2 motion-safe:animate-slideUp">Hello,I'm
+                    <span>{{allinfo.hlw_text}}</span>
+                </h2>
+
+                <h3 id="role" class="text-lg sm:text-xl font-medium text-white animate-pulseSlow mb-4">
+                    <!-- Optional dynamic role will go here -->
+                </h3>
+
+                <!-- Description -->
+                <p class="text-base sm:text-lg text-gray-200 mb-6 px-2">{{allinfo.Short_dricribe}}</p>
+
+                <!-- Call to Action Button -->
+                <a href="#projects"
+                    class="bg-white text-primary px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 transition duration-200">
+                    View My Work
+                </a>
+            </div>
+        </section>
+
+
+        <!-- Floating animation -->
+        <style>
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+
+            .animate-\[float_6s_ease-in-out_infinite\] {
+                animation: float 6s ease-in-out infinite;
+            }
+        </style>
+
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white animate-fadeIn">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h3 class="text-3xl font-bold mb-6 text-primary">About Me</h3>
+                <p class="text-gray-700 text-lg leading-relaxed">{{allinfo.About_Me}}
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 bg-soft">
+            <div class="max-w-4xl mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-10 text-primary">Skills</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    {% for skill in allskills %}
+                    <div>
+                        <p class="text-md font-medium text-primary">{{skill.skills_name}}<span
+                                class="float-right">{{skill.Percentage}} %</span></p>
+                        <div class="w-full bg-gray-300 rounded-full h-3">
+                            <div class="bg-accent h-3 rounded-full w-[{{skill.Percentage}}%] transition-all"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                     <!-- <div>
+                        <p class="text-md font-medium text-primary">Django<span class="float-right">80%</span></p>
+                        <div class="w-full bg-gray-300 rounded-full h-3">
+                            <div class="bg-accent h-3 rounded-full w-[80%] transition-all"></div>
+                        </div>
+                    </div> -->
+                    <!--
+                    <div>
+                        <p class="text-md font-medium text-primary">Tailwind CSS <span class="float-right">90%</span>
+                        </p>
+                        <div class="w-full bg-gray-300 rounded-full h-3">
+                            <div class="bg-accent h-3 rounded-full w-[90%] transition-all"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-md font-medium text-primary">DRF<span class="float-right">67%</span></p>
+                        <div class="w-full bg-gray-300 rounded-full h-3">
+                            <div class="bg-accent h-3 rounded-full w-[75%] transition-all"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-md font-medium text-primary">JS<span class="float-right">5%</span>
+                        </p>
+                        <div class="w-full bg-gray-300 rounded-full h-3">
+                            <div class="bg-accent h-3 rounded-full w-[5%] transition-all"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-md font-medium text-primary">Java <span class="float-right">70%</span></p>
+                        <div class="w-full bg-gray-300 rounded-full h-3">
+                            <div class="bg-accent h-3 rounded-full w-[70%] transition-all"></div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 text-center">
+                <h3 class="text-3xl font-bold mb-6 text-primary">Let's Connect</h3>
+                <p class="text-gray-700 mb-8">Whether you have a question, proposal, or just want to say hello — I’ll
+                    try my
+                    best to get back to you!</p>
+                <form id="contactForm" class="space-y-6">
+                    <input type="text" name="name" placeholder="Your Name" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary text-black" />
+                    <input type="email" name="email" placeholder="Your Email" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary text-black" />
+                    <textarea name="message" rows="5" placeholder="Your Message" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary text-black"></textarea>
+                    <button type="submit"
+                        class="bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition">
+                        Send Message
+                    </button>
+                </form>
+                <p id="formStatus" class="mt-4 text-green-600 hidden">Thank you! Message sent successfully.</p>
+            </div>
+        </section>
+
+
+        <!-- Footer Section -->
+        <footer class="bg-primary text-white py-10 ">
+            <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-xl font-semibold mb-3">About Me</h4>
+                    <p class="text-sm text-gray-100">
+                        I'm a passionate full-stack developer with a strong drive for building elegant and efficient
+                        digital
+                        solutions.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:underline">About</a></li>
+                        <li><a href="#skills" class="hover:underline">Skills</a></li>
+                        <li><a href="#project" class="hover:underline">Projects</a></li>
+                        <li><a href="#resume" class="hover:underline">Resume</a></li>
+                        <li><a href="#contact" class="hover:underline">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-3">Contact Info</h4>
+                    <p class="text-sm">Email: <span>{{allinfo.my_email}}</span></p>
+                    <p class="text-sm">Phone: <span>{{allinfo.my_number}}</span> </p>
+                    <div class="flex space-x-4 mt-3">
+                        <a href="https://www.linkedin.com/in/md-minhaj-ahammed/"
+                            class="hover:text-gray-300">LinkedIn</a>
+                        <a href="https://github.com/minhajahammed65" class="hover:text-gray-300">GitHub</a>
+                        <a href="https://www.facebook.com/minhajahammed65" class="hover:text-gray-300">Facebook</a>
+                        <a href="#" class="hover:text-gray-300">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10 text-sm text-gray-300">
+                © 2025 Minhaj Ahammed. All rights reserved.
+            </div>
+        </footer>
+
+        <script>
+            const roles = ["Full-Stack Developer", "UI Designer", "Freelancer"];
+            let i = 0, j = 0, current = "", isDeleting = false;
+            const typewriter = () => {
+                current = roles[i];
+                document.getElementById("role").textContent = current.substring(0, j);
+                if (!isDeleting && j < current.length) j++;
+                else if (isDeleting && j > 0) j--;
+                if (j === current.length) isDeleting = true;
+                if (j === 0) { isDeleting = false; i = (i + 1) % roles.length; }
+                setTimeout(typewriter, isDeleting ? 40 : 120);
+            };
+            typewriter();
+
+            document.getElementById("contactForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                document.getElementById("formStatus").classList.remove("hidden");
+                this.reset();
+            });
+        </script>
+</body>
+
+</html>
