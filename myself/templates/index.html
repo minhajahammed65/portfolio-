@@ -59,7 +59,7 @@
             <nav class="space-x-6 text-sm font-medium hidden md:block">
                 <a href="#about" class="hover:text-accent transition">About</a>
                 <a href="#skills" class="hover:text-accent transition">Skills</a>
-                <a href="#project" class="hover:text-accent transition">Projects</a>
+                <a href="#projects" class="hover:text-accent transition">Projects</a>
                 <a href="#experience" class="hover:text-accent transition">Experience</a>
                 <a href="#contact" class="hover:text-accent transition">Contact</a>
             </nav>
@@ -160,7 +160,7 @@
                     </div>
                     {% endfor %}
 
-                     <!-- <div>
+                    <!-- <div>
                         <p class="text-md font-medium text-primary">Django<span class="float-right">80%</span></p>
                         <div class="w-full bg-gray-300 rounded-full h-3">
                             <div class="bg-accent h-3 rounded-full w-[80%] transition-all"></div>
@@ -196,6 +196,160 @@
                 </div>
             </div>
         </section>
+
+
+        <!-- project section -->
+        <section id="projects" class="bg-gray-50 dark:bg-gray-900 py-20 md:py-28">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        My Recent Projects
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Here are a few projects I've worked on recently. Want to see more? <a
+                            href="mailto:your-email@example.com"
+                            class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Email me</a>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    {% for project in projects %}
+                    <div class="group perspective-1000">
+                        <section
+                            class="relative bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden h-full flex flex-col transition-all duration-500 ease-out transform-style-preserve-3d group-hover:-rotate-y-3 group-hover:rotate-x-1 group-hover:scale-105 group-hover:shadow-2xl">
+
+                            <figure>
+                                <img class="w-full h-56 object-cover" src="{{ project.image.url }}"
+                                    alt="{{project.title}}">
+                            </figure>
+
+                            <div class="p-6 flex-grow flex flex-col">
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">{{project.title}}</h3>
+
+                                <p class="text-gray-700 dark:text-gray-300 mb-4 text-base flex-grow">
+                                   {{ project.descriptions }}</p>
+
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    {% for tag in project.tags.all %}
+                                    <span
+                                        class="inline-block {{ tag.classes }} text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                                       {{ tag.name }}</span>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="flex gap-4 mt-auto">
+                                    {% if project.live_demo_url %}
+                                    <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center bg-blue-600 text-white hover:bg-blue-700 px-5 py-2 rounded-lg font-medium transition-colors duration-300 shadow-md">
+                                        Live Demo
+                                    </a>
+                                    {% endif %}
+                                    {% if project.github_url %}
+                                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 px-5 py-2 rounded-lg font-medium transition-colors duration-300">
+                                        GitHub
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    {% empty %}
+                    <p class="text-gray-600 dark:text-gray-300 col-span-3 text-center">
+                        No projects found. Please add some projects from the admin panel.
+                    </p>
+                    {% endfor %}
+
+                    <!-- <div class="group perspective-1000">
+                        <article
+                            class="relative bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden h-full flex flex-col transition-all duration-500 ease-out transform-style-preserve-3d group-hover:-rotate-y-3 group-hover:rotate-x-1 group-hover:scale-105 group-hover:shadow-2xl">
+
+                            <figure>
+                                <img class="w-full h-56 object-cover"
+                                    src="https://images.unsplash.com/photo-1480694313141-fce5e697ee25?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60"
+                                    alt="Project 2 Thumbnail">
+                            </figure>
+
+                            <div class="p-6 flex-grow flex flex-col">
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                                    Data Visualization Dashboard
+                                </h3>
+
+                                <p class="text-gray-700 dark:text-gray-300 mb-4 text-base flex-grow">
+                                    A dynamic dashboard for visualizing real-time data using D3.js and a Python (Flask)
+                                    backend.
+                                </p>
+
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span
+                                        class="inline-block bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
+                                    <span
+                                        class="inline-block bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Flask</span>
+                                    <span
+                                        class="inline-block bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">D3.js</span>
+                                </div>
+
+                                <div class="flex gap-4 mt-auto">
+                                    <a href="#" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center bg-blue-600 text-white hover:bg-blue-700 px-5 py-2 rounded-lg font-medium transition-colors duration-300 shadow-md">
+                                        Live Demo
+                                    </a>
+                                    <a href="#" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 px-5 py-2 rounded-lg font-medium transition-colors duration-300">
+                                        GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="group perspective-1000">
+                        <article
+                            class="relative bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden h-full flex flex-col transition-all duration-500 ease-out transform-style-preserve-3d group-hover:-rotate-y-3 group-hover:rotate-x-1 group-hover:scale-105 group-hover:shadow-2xl">
+
+                            <figure>
+                                <img class="w-full h-56 object-cover"
+                                    src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60"
+                                    alt="Project 3 Thumbnail">
+                            </figure>
+
+                            <div class="p-6 flex-grow flex flex-col">
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                                    Mobile App Landing Page
+                                </h3>
+
+                                <p class="text-gray-700 dark:text-gray-300 mb-4 text-base flex-grow">
+                                    A fully responsive marketing page for a new mobile app, built with Tailwind CSS and
+                                    Next.js.
+                                </p>
+
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span
+                                        class="inline-block bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Tailwind
+                                        CSS</span>
+                                    <span
+                                        class="inline-block bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Next.js</span>
+                                    <span
+                                        class="inline-block bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Figma</span>
+                                </div>
+
+                                <div class="flex gap-4 mt-auto">
+                                    <a href="#" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center bg-blue-600 text-white hover:bg-blue-700 px-5 py-2 rounded-lg font-medium transition-colors duration-300 shadow-md">
+                                        Live Demo
+                                    </a>
+                                    <a href="#" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 px-5 py-2 rounded-lg font-medium transition-colors duration-300">
+                                        GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div> -->
+                </div>
+            </div>
+        </section>>
+
 
         <!-- Contact Section -->
         <section id="contact" class="py-20 bg-white">
@@ -237,7 +391,7 @@
                     <ul class="space-y-2 text-sm">
                         <li><a href="#about" class="hover:underline">About</a></li>
                         <li><a href="#skills" class="hover:underline">Skills</a></li>
-                        <li><a href="#project" class="hover:underline">Projects</a></li>
+                        <li><a href="#projects" class="hover:underline">Projects</a></li>
                         <li><a href="#resume" class="hover:underline">Resume</a></li>
                         <li><a href="#contact" class="hover:underline">Contact</a></li>
                     </ul>

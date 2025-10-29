@@ -5,6 +5,4 @@ from .views import *
 
 urlpatterns = [
     path('',main,name='main'),
-    path('projects/', projects_view, name='projects'),
-
 ]

@@ -6,17 +6,12 @@ from .models import *
 def main(request):
     info = Portfolio.objects.first() # Get the first entry, or use .last() or .get(...)
     skill = Skills.objects.all()
+    projects = Project.objects.all().prefetch_related('tags')
     context = {
         'allinfo': info,
-        'allskills' : skill
+        'allskills' : skill,
+        'projects': projects,
     }
+    
     return render(request, 'index.html', context)
 
-
-def projects_view(request):
-    projects = Project.objects.all()
-    
-    context = {
-        'project': projects
-    }
-    return render(request, 'projects.html',context)
